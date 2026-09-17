@@ -181,7 +181,7 @@ class ConsultationResultScreen extends StatelessWidget {
   ) {
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(color: Color(0xFF0D5260)),
+      decoration: const BoxDecoration(color: AppColor.primary),
       child: Column(
         children: [
           _buildTableHeader(),
@@ -219,7 +219,7 @@ class ConsultationResultScreen extends StatelessWidget {
   Widget _buildTableHeader() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: const BoxDecoration(color: Color(0xFF094857)),
+      decoration: const BoxDecoration(color: AppColor.primary),
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -300,8 +300,8 @@ class ConsultationResultScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: ranking.isOdd
-            ? const Color(0xFF105B68)
-            : const Color(0xFF155F6C),
+            ? const Color.fromARGB(255, 96, 33, 29)
+            : AppColor.primary400,
         border: isLast
             ? null
             : Border(bottom: BorderSide(color: Colors.white.withOpacity(.08))),
@@ -429,7 +429,7 @@ class ConsultationResultScreen extends StatelessWidget {
             icon: const FaIcon(FontAwesomeIcons.rotateLeft, size: 16),
             label: Text('Ulangi Diagnosis', style: AppTextStyle.labelLg),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF125667),
+              backgroundColor: AppColor.primary,
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
@@ -499,7 +499,7 @@ class ConsultationResultScreen extends StatelessWidget {
             icon: const FaIcon(FontAwesomeIcons.house, size: 16),
             label: Text('Kembali Ke Beranda', style: AppTextStyle.labelLg),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF125667),
+              backgroundColor: AppColor.primary,
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
@@ -690,10 +690,6 @@ class ConsultationResultScreen extends StatelessWidget {
     );
   }
 
-  // ============================================================
-  // RICH TEXT
-  // ============================================================
-
   Widget _buildRichText(String? html) {
     if (html == null || html.trim().isEmpty) {
       return Text(
@@ -701,13 +697,17 @@ class ConsultationResultScreen extends StatelessWidget {
         style: AppTextStyle.bodyMd.copyWith(color: const Color(0xFFD0DEE2)),
       );
     }
+
     const textColor = Color(0xFFD0DEE2);
 
     return Html(
       data: html,
       style: {
+        // =========================
+        // BODY
+        // =========================
         'body': Style(
-          color: const Color(0xFFD0DEE2),
+          color: textColor,
           fontSize: FontSize(14),
           lineHeight: const LineHeight(1.45),
           margin: Margins.zero,
@@ -715,33 +715,82 @@ class ConsultationResultScreen extends StatelessWidget {
           textAlign: TextAlign.justify,
         ),
 
+        // =========================
+        // PARAGRAPH
+        // =========================
         'p': Style(
           margin: Margins.only(bottom: 8),
+          padding: HtmlPaddings.zero,
           textAlign: TextAlign.justify,
           color: textColor,
+          fontSize: FontSize(14),
         ),
 
+        // =========================
+        // DIV
+        // =========================
+        'div': Style(
+          margin: Margins.zero,
+          padding: HtmlPaddings.zero,
+          textAlign: TextAlign.justify,
+          color: textColor,
+          fontSize: FontSize(14),
+        ),
+
+        // =========================
+        // SPAN
+        // =========================
+        'span': Style(color: textColor, fontSize: FontSize(14)),
+
+        // =========================
+        // ORDERED LIST
+        // =========================
         'ol': Style(
-          margin: Margins.only(left: 4, bottom: 4),
+          margin: Margins.only(left: 4, bottom: 8),
           padding: HtmlPaddings.zero,
           color: textColor,
+          fontSize: FontSize(14),
         ),
 
+        // =========================
+        // UNORDERED LIST
+        // =========================
         'ul': Style(
-          margin: Margins.only(left: 4, bottom: 4),
+          margin: Margins.only(left: 4, bottom: 8),
           padding: HtmlPaddings.zero,
           color: textColor,
+          fontSize: FontSize(14),
         ),
 
+        // =========================
+        // LIST ITEM
+        // =========================
         'li': Style(
           margin: Margins.only(bottom: 5),
+          padding: HtmlPaddings.zero,
           textAlign: TextAlign.justify,
           color: textColor,
+          fontSize: FontSize(14),
         ),
 
+        // =========================
+        // BOLD
+        // =========================
         'strong': Style(fontWeight: FontWeight.w800, color: textColor),
 
         'b': Style(fontWeight: FontWeight.w800, color: textColor),
+
+        // =========================
+        // ITALIC
+        // =========================
+        'em': Style(fontStyle: FontStyle.italic, color: textColor),
+
+        'i': Style(fontStyle: FontStyle.italic, color: textColor),
+
+        // =========================
+        // QUILL UI
+        // =========================
+        '.ql-ui': Style(display: Display.none),
       },
     );
   }

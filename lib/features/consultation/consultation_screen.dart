@@ -220,7 +220,7 @@ class _ConsultationScreenContentState extends State<ConsultationScreenContent> {
                       );
                     },
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1F5B68),
+                      backgroundColor: AppColor.primary400,
                       side: BorderSide(
                         color: Colors.white.withValues(alpha: 0.12),
                       ),

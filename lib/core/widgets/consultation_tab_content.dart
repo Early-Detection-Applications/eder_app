@@ -82,7 +82,7 @@ class _ConsultationPart extends StatelessWidget {
                 duration: const Duration(milliseconds: 200),
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0F4B58),
+                  color: AppColor.primary,
                   border: Border.all(
                     color: checked
                         ? AppColor.secondary.withOpacity(.5)

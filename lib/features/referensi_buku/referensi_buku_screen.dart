@@ -101,7 +101,7 @@ class _ReferensiBukaScreenContentState
                     Text('Referensi Buku', style: AppTextStyle.headlineMd),
                     const SizedBox(height: 8),
                     Text(
-                      'Koleksi referensi buku yang relevan dengan pengembangan karir dan kesiapan kerja.',
+                      'Koleksi referensi buku yang relevan dengan pengembangan karir dan kesiapan berwirausaha .',
                       style: AppTextStyle.labelLg.copyWith(
                         color: AppColor.gray,
                       ),

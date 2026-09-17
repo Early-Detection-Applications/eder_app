@@ -53,7 +53,7 @@ class ConsultationCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Silahkan pilih indikator atau gejala yang Anda rasakan untuk mendeteksi kesiapan kerja dan wirausaha Anda.',
+              'Silahkan pilih indikator atau gejala yang Anda rasakan untuk mendeteksi kesiapan berwirausaha  dan wirausaha Anda.',
               style: AppTextStyle.labelLg,
             ),
             const SizedBox(height: 16),

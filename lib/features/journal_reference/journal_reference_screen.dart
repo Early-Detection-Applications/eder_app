@@ -96,7 +96,7 @@ class _JournalReferenceContentState extends State<_JournalReferenceContent> {
                   const SizedBox(height: 8),
 
                   Text(
-                    'Kumpulan hasil penelitian yang berkaitan dengan kesiapan kerja, employability skill, dan pengembangan karier.',
+                    'Kumpulan hasil penelitian yang berkaitan dengan kesiapan berwirausaha , entrepreneurial skill , dan pengembangan karier.',
                     style: AppTextStyle.labelLg.copyWith(color: AppColor.gray),
                   ),
 

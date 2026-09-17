@@ -146,7 +146,7 @@ class _ModulPelatihanContent extends StatelessWidget {
                 const SizedBox(height: 8),
 
                 Text(
-                  'Modul belajar dan bahan pengembangan diri untuk meningkatkan kesiapan kerja dan kompetensi pendukung lainnya.',
+                  'Modul belajar dan bahan pengembangan diri untuk meningkatkan kesiapan berwirausaha  dan kompetensi pendukung lainnya.',
                   style: AppTextStyle.labelLg.copyWith(color: AppColor.gray),
                 ),
 

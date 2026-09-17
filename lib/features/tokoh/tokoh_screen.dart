@@ -126,7 +126,7 @@ class _TokohContent extends StatelessWidget {
                 const SizedBox(height: 8),
 
                 Text(
-                  'Daftar tokoh dan teori yang menjadi landasan dalam sistem deteksi kesiapan kerja ini.',
+                  'Daftar tokoh dan teori yang menjadi landasan dalam sistem deteksi kesiapan berwirausaha  ini.',
                   style: AppTextStyle.labelLg.copyWith(color: AppColor.gray),
                 ),
               ],

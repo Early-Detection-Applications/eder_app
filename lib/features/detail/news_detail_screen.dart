@@ -22,6 +22,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 class NewsDetailScreen extends StatelessWidget {
@@ -203,6 +204,8 @@ class NewsDetailScreen extends StatelessWidget {
                                     "body": Style(
                                       color: AppColor.white,
                                       fontSize: FontSize(14),
+                                      fontFamily:
+                                          GoogleFonts.poppins().fontFamily,
                                       lineHeight: const LineHeight(1.8),
                                       margin: Margins.zero,
                                       padding: HtmlPaddings.zero,
@@ -210,15 +213,81 @@ class NewsDetailScreen extends StatelessWidget {
                                     ),
 
                                     "p": Style(
+                                      color: AppColor.white,
+                                      fontSize: FontSize(14),
+                                      fontFamily:
+                                          GoogleFonts.poppins().fontFamily,
+                                      lineHeight: const LineHeight(1.8),
                                       margin: Margins.only(bottom: 16),
+                                      padding: HtmlPaddings.zero,
+                                      textAlign: TextAlign.justify,
+                                    ),
+
+                                    "div": Style(
+                                      color: AppColor.white,
+                                      fontSize: FontSize(14),
+                                      fontFamily:
+                                          GoogleFonts.poppins().fontFamily,
+                                      textAlign: TextAlign.justify,
+                                    ),
+
+                                    "span": Style(
+                                      color: AppColor.white,
+                                      fontSize: FontSize(14),
+                                      fontFamily:
+                                          GoogleFonts.poppins().fontFamily,
+                                    ),
+
+                                    "ol": Style(
+                                      color: AppColor.white,
+                                      fontSize: FontSize(14),
+                                      fontFamily:
+                                          GoogleFonts.poppins().fontFamily,
+                                    ),
+
+                                    "ul": Style(
+                                      color: AppColor.white,
+                                      fontSize: FontSize(14),
+                                      fontFamily:
+                                          GoogleFonts.poppins().fontFamily,
+                                    ),
+
+                                    "li": Style(
+                                      color: AppColor.white,
+                                      fontSize: FontSize(14),
+                                      fontFamily:
+                                          GoogleFonts.poppins().fontFamily,
+                                      margin: Margins.only(bottom: 5),
                                       textAlign: TextAlign.justify,
                                     ),
 
                                     "strong": Style(
+                                      color: AppColor.white,
+                                      fontFamily:
+                                          GoogleFonts.poppins().fontFamily,
                                       fontWeight: FontWeight.bold,
                                     ),
 
-                                    "em": Style(fontStyle: FontStyle.italic),
+                                    "b": Style(
+                                      color: AppColor.white,
+                                      fontFamily:
+                                          GoogleFonts.poppins().fontFamily,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+
+                                    "em": Style(
+                                      color: AppColor.white,
+                                      fontFamily:
+                                          GoogleFonts.poppins().fontFamily,
+                                      fontStyle: FontStyle.italic,
+                                    ),
+
+                                    "i": Style(
+                                      color: AppColor.white,
+                                      fontFamily:
+                                          GoogleFonts.poppins().fontFamily,
+                                      fontStyle: FontStyle.italic,
+                                    ),
                                   },
                                 ),
                               ],

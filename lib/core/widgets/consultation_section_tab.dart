@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'package:eder_app/app/theme/app_color.dart';
 import 'package:flutter/material.dart';
 
 class ConsultationSectionTabBar extends StatelessWidget {
@@ -23,7 +24,7 @@ class ConsultationSectionTabBar extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        color: const Color(0xFF0E4A58),
+        color: AppColor.primary,
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
