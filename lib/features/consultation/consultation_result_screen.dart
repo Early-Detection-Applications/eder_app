@@ -294,8 +294,6 @@ class ConsultationResultScreen extends StatelessWidget {
     final percentage = result.percentage ?? 0;
     final cf = result.cf ?? 0;
 
-    final scoreColor = _getScoreColor(percentage, result.category);
-
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
@@ -356,24 +354,36 @@ class ConsultationResultScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
+                Text(
+                  '${percentage.toStringAsFixed(1)}%',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyle.labelSm.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+
+                const SizedBox(height: 4),
+
                 Container(
-                  constraints: const BoxConstraints(minWidth: 76),
+                  constraints: const BoxConstraints(maxWidth: 120),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 8,
-                    vertical: 6,
+                    vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: scoreColor,
+                    color: _getScoreColor(result.category),
                     borderRadius: BorderRadius.circular(7),
                   ),
                   child: Text(
-                    '${percentage.toStringAsFixed(1)}% '
-                    '(${result.category ?? '-'})',
+                    result.category ?? '-',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: AppTextStyle.labelSm.copyWith(
-                      color: Colors.white,
+                      color: _getScoreTextColor(result.category),
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -579,10 +589,6 @@ class ConsultationResultScreen extends StatelessWidget {
                       _scoreCard(
                         'SKOR',
                         '${(result.percentage ?? 0).toStringAsFixed(1)}%',
-                        color: _getScoreColor(
-                          result.percentage ?? 0,
-                          result.category,
-                        ),
                       ),
 
                       const SizedBox(width: 12),
@@ -590,10 +596,7 @@ class ConsultationResultScreen extends StatelessWidget {
                       _scoreCard(
                         'KATEGORI',
                         result.category ?? '-',
-                        color: _getScoreColor(
-                          result.percentage ?? 0,
-                          result.category,
-                        ),
+                        color: _getScoreTextColor(result.category),
                       ),
                     ],
                   ),
@@ -845,17 +848,29 @@ class ConsultationResultScreen extends StatelessWidget {
   // SCORE COLOR
   // ============================================================
 
-  Color _getScoreColor(double percentage, String? category) {
-    final normalizedCategory = category?.toLowerCase() ?? '';
-
-    if (normalizedCategory.contains('kurang') || percentage < 50) {
-      return const Color(0xFFE53935);
+  Color _getScoreColor(String? category) {
+    switch (category) {
+      case 'Tinggi':
+      case 'Baik':
+        return const Color(0x3322C55E);
+      case 'Sedang':
+      case 'Cukup':
+        return const Color(0x33EAB308);
+      default:
+        return const Color(0x33EF4444);
     }
+  }
 
-    if (normalizedCategory.contains('cukup') || percentage < 70) {
-      return const Color.fromARGB(255, 240, 195, 14);
+  Color _getScoreTextColor(String? category) {
+    switch (category) {
+      case 'Tinggi':
+      case 'Baik':
+        return const Color(0xFF4ADE80);
+      case 'Sedang':
+      case 'Cukup':
+        return const Color(0xFFFACC15);
+      default:
+        return const Color(0xFFF87171);
     }
-
-    return const Color(0xFF00A86B);
   }
 }
