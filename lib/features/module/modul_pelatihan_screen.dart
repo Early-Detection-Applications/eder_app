@@ -146,7 +146,7 @@ class _ModulPelatihanContent extends StatelessWidget {
                 const SizedBox(height: 8),
 
                 Text(
-                  'Modul belajar dan bahan pengembangan diri untuk meningkatkan kesiapan berwirausaha  dan kompetensi pendukung lainnya.',
+                  'Modul belajar dan bahan pengembangan diri untuk meningkatkan kesiapan kerja dan kompetensi pendukung lainnya.',
                   style: AppTextStyle.labelLg.copyWith(color: AppColor.gray),
                 ),
 
@@ -662,12 +662,8 @@ class _ModuleCardState extends State<_ModuleCard> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Spacer(),
-
-            Flexible(child: _buildBadge()),
-          ],
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [const Spacer(), _buildBadge()],
         ),
 
         const SizedBox(height: 18),

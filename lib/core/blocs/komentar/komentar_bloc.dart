@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'package:eder_app/core/error/error.dart';
 import 'package:eder_app/data/repository/komentar_repository.dart';
 import 'package:eder_app/models/komentar/komentar_model.dart';
 import 'package:eder_app/models/models.dart';
@@ -58,7 +59,10 @@ class KomentarBloc extends Bloc<KomentarEvent, KomentarState> {
       emit(
         state.copyWith(
           listStatus: KomentarListStatus.error,
-          error: error.toString(),
+          error: AppErrorMessage.from(
+            error,
+            fallback: 'Komentar gagal dimuat. Silakan coba lagi.',
+          ),
         ),
       );
 
@@ -111,7 +115,10 @@ class KomentarBloc extends Bloc<KomentarEvent, KomentarState> {
       emit(
         state.copyWith(
           addStatus: KomentarAddStatus.error,
-          addError: error.toString(),
+          addError: AppErrorMessage.from(
+            error,
+            fallback: 'Komentar gagal ditambahkan. Silakan coba lagi.',
+          ),
         ),
       );
 

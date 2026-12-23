@@ -48,7 +48,15 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
 
       emit(state.copyWith(status: LoginStateStatus.loaded, data: response));
     } catch (e) {
-      emit(state.copyWith(status: LoginStateStatus.error, error: e.toString()));
+      emit(
+        state.copyWith(
+          status: LoginStateStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Login gagal. Periksa kembali data akun Anda.',
+          ),
+        ),
+      );
     }
   }
 }

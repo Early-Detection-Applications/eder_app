@@ -6,11 +6,12 @@
 //
 //     https://www.apache.org/licenses/LICENSE-2.0
 //
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+// either express or implied.
+// See the License for the specific language governing permissions
+// and limitations under the License.
 
 import 'package:eder_app/app/app.dart';
 import 'package:eder_app/core/core.dart';
@@ -183,11 +184,11 @@ class _AppDrawerState extends State<AppDrawer> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // ------------------------------------------------
-                // TENTANG EDER
+                // TENTANG EDWRES
                 // ------------------------------------------------
                 _guestMenuItem(
                   context,
-                  title: 'Tentang EDER',
+                  title: 'Tentang EDWRES',
                   onTap: () {
                     GoRouter.of(context).go(AppRoutes.home);
                   },
@@ -300,7 +301,7 @@ class _AppDrawerState extends State<AppDrawer> {
 
           const Expanded(
             child: Text(
-              'EDER',
+              'EDWRES',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 24,
@@ -523,6 +524,15 @@ class _AppDrawerState extends State<AppDrawer> {
             title: 'Modul Pelatihan',
             onTap: () {
               GoRouter.of(context).pushNamed(AppRoutes.module);
+            },
+          ),
+
+          _informationItem(
+            context,
+            icon: Icons.workspace_premium_outlined,
+            title: 'Top 10 Core Skills',
+            onTap: () {
+              GoRouter.of(context).pushNamed(AppRoutes.topCoreSkills);
             },
           ),
         ],

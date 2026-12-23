@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'package:eder_app/core/error/error.dart';
 import 'package:eder_app/data/repository/guestbook_repository.dart';
 import 'package:eder_app/models/models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -43,7 +44,13 @@ class GuestbookBloc extends Bloc<GuestbookEvent, GuestbookState> {
       );
     } catch (e) {
       emit(
-        state.copyWith(status: GuestbookStateStatus.error, error: e.toString()),
+        state.copyWith(
+          status: GuestbookStateStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Pesan buku tamu gagal dimuat. Silakan coba lagi.',
+          ),
+        ),
       );
     }
   }
@@ -71,7 +78,10 @@ class GuestbookBloc extends Bloc<GuestbookEvent, GuestbookState> {
       emit(
         state.copyWith(
           createStatus: GuestbookStateStatus.error,
-          createError: e.toString(),
+          createError: AppErrorMessage.from(
+            e,
+            fallback: 'Pesan gagal dikirim. Silakan coba lagi.',
+          ),
         ),
       );
     }

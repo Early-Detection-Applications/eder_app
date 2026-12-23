@@ -13,12 +13,13 @@
 // limitations under the License.
 
 import 'package:eder_app/app/app.dart';
-import 'package:eder_app/models/assessment/assessment.dart';
+import 'package:eder_app/core/core.dart';
+import 'package:eder_app/models/kepakaran/kepakaran_model.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ContactCard extends StatelessWidget {
-  final AssessmentModel data;
+  final KepakaranModel data;
 
   const ContactCard({super.key, required this.data});
 
@@ -32,124 +33,133 @@ class ContactCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: Padding(
-          padding: const EdgeInsets.all(32.0),
+          padding: const EdgeInsets.all(20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                height: 50,
-                width: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8.0),
-                  color: AppColor.secondary.withValues(alpha: 0.2),
+              ClipOval(
+                child: SizedBox(
+                  width: 104,
+                  height: 104,
+                  child: data.foto?.isNotEmpty == true
+                      ? Image.network(
+                          data.foto!,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, _, _) => _buildPhotoPlaceholder(),
+                        )
+                      : _buildPhotoPlaceholder(),
                 ),
-                child: Icon(Icons.person, color: AppColor.secondary),
               ),
 
-              const SizedBox(height: 24.0),
+              const SizedBox(height: 16.0),
 
               Text(
-                data.title ?? '-',
+                data.nama?.trim().isNotEmpty == true ? data.nama! : '-',
                 style: AppTextStyle.titleLg,
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
 
-              const SizedBox(height: 24.0),
+              if (data.institusi?.trim().isNotEmpty == true) ...[
+                const SizedBox(height: 8.0),
+                Text(
+                  data.institusi!,
+                  style: AppTextStyle.bodyMd.copyWith(color: AppColor.gray),
+                  textAlign: TextAlign.center,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
 
-              Text(
-                data.description ?? '-',
-                style: AppTextStyle.bodyMd.copyWith(color: AppColor.gray),
-                textAlign: TextAlign.center,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-              ),
-
-              const SizedBox(height: 24.0),
-
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: () async {
-                    final email = data.email;
-
-                    if (email == null || email.isEmpty) {
-                      if (!context.mounted) return;
-
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Alamat email tidak tersedia'),
-                        ),
+              if (data.email?.trim().isNotEmpty == true) ...[
+                const SizedBox(height: 20.0),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: () async {
+                      final uri = Uri(
+                        scheme: 'mailto',
+                        path: data.email,
+                        queryParameters: {'subject': 'Konsultasi'},
                       );
 
-                      return;
-                    }
+                      debugPrint('Email URI: $uri');
 
-                    final uri = Uri(
-                      scheme: 'mailto',
-                      path: email,
-                      queryParameters: {'subject': 'Konsultasi'},
-                    );
+                      try {
+                        final launched = await launchUrl(
+                          uri,
+                          mode: LaunchMode.externalApplication,
+                        );
 
-                    debugPrint('Email URI: $uri');
+                        debugPrint('Email launched: $launched');
 
-                    try {
-                      final launched = await launchUrl(
-                        uri,
-                        mode: LaunchMode.externalApplication,
-                      );
+                        if (!launched && context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Tidak dapat membuka aplikasi email',
+                              ),
+                            ),
+                          );
+                        }
+                      } catch (e) {
+                        debugPrint('Error membuka email: $e');
 
-                      debugPrint('Email launched: $launched');
+                        if (!context.mounted) return;
 
-                      if (!launched && context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Tidak dapat membuka aplikasi email'),
+                          SnackBar(
+                            content: Text(
+                              AppErrorMessage.from(
+                                e,
+                                fallback:
+                                    'Gagal membuka aplikasi email. Periksa apakah aplikasi email tersedia.',
+                              ),
+                            ),
                           ),
                         );
                       }
-                    } catch (e) {
-                      debugPrint('Error membuka email: $e');
-
-                      if (!context.mounted) return;
-
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Gagal membuka email: $e')),
-                      );
-                    }
-                  },
-                  style: OutlinedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1F5B68),
-                    side: BorderSide(
-                      color: Colors.white.withValues(alpha: 0.12),
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.email, color: AppColor.secondary),
-                      SizedBox(width: 16),
-                      Text(
-                        'Kirim Email',
-                        style: TextStyle(
-                          color: AppColor.secondary,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                        ),
+                    },
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: const Color(0xFF1F5B68),
+                      side: BorderSide(
+                        color: Colors.white.withValues(alpha: 0.12),
                       ),
-                    ],
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.email, color: AppColor.secondary),
+                        SizedBox(width: 16),
+                        Text(
+                          'Kirim Email',
+                          style: TextStyle(
+                            color: AppColor.secondary,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
+              ],
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildPhotoPlaceholder() {
+    return Container(
+      color: AppColor.secondary.withValues(alpha: 0.2),
+      child: const Icon(Icons.person, color: AppColor.secondary, size: 44),
     );
   }
 }

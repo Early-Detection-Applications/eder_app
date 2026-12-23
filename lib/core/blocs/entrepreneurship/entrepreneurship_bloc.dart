@@ -1,3 +1,4 @@
+import 'package:eder_app/core/error/error.dart';
 import 'package:eder_app/data/repository/entrepreneurship_repository.dart';
 import 'package:eder_app/models/entrepreneurship/entrepreneurship_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,7 +48,10 @@ class EntrepreneurshipBloc
       emit(
         state.copyWith(
           status: EntrepreneurshipStateStatus.error,
-          error: error.toString(),
+          error: AppErrorMessage.from(
+            error,
+            fallback: 'Data kewirausahaan gagal dimuat. Silakan coba lagi.',
+          ),
         ),
       );
 

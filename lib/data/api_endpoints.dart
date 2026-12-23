@@ -49,4 +49,8 @@ class ApiEndpoints {
   static const profile = '/api/v1/profile';
 
   static const String komentar = '/api/v1/komentar';
+
+  static const String kepakaran = '/api/v1/kepakaran';
+
+  static const String topCoreSkills = '/api/v1/top-10-core-skills';
 }

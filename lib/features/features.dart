@@ -18,3 +18,4 @@ export 'detail/detail.dart';
 export 'auth/auth.dart';
 export 'contacts/contacts.dart';
 export 'consultation/consultation.dart';
+export 'top_core_skill/top_core_sckills.dart';

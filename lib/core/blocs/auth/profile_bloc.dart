@@ -38,7 +38,15 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         ),
       );
     } catch (e) {
-      emit(state.copyWith(status: ProfileStatus.error, error: e.toString()));
+      emit(
+        state.copyWith(
+          status: ProfileStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Profil gagal dimuat. Silakan coba lagi.',
+          ),
+        ),
+      );
     }
   }
 
@@ -71,7 +79,13 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       );
     } catch (e) {
       emit(
-        state.copyWith(updateStatus: ProfileStatus.error, error: e.toString()),
+        state.copyWith(
+          updateStatus: ProfileStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Profil gagal diperbarui. Silakan coba lagi.',
+          ),
+        ),
       );
     }
   }

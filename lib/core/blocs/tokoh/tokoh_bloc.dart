@@ -5,6 +5,7 @@
 // You may obtain a copy of the License at
 //
 //     https://www.apache.org/licenses/LICENSE-2.0
+import 'package:eder_app/core/error/error.dart';
 import 'package:eder_app/data/repository/tokoh_repository.dart';
 import 'package:eder_app/models/models.dart';
 import 'package:eder_app/models/tokoh/tokoh_model.dart';
@@ -40,7 +41,13 @@ class TokohBloc extends Bloc<TokohEvent, TokohState> {
       );
     } catch (e) {
       emit(
-        state.copyWith(listStatus: TokohStateStatus.error, error: e.toString()),
+        state.copyWith(
+          listStatus: TokohStateStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Daftar tokoh gagal dimuat. Silakan coba lagi.',
+          ),
+        ),
       );
     }
   }
@@ -60,7 +67,10 @@ class TokohBloc extends Bloc<TokohEvent, TokohState> {
       emit(
         state.copyWith(
           detailStatus: TokohStateStatus.error,
-          error: e.toString(),
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Detail tokoh gagal dimuat. Silakan coba lagi.',
+          ),
         ),
       );
     }

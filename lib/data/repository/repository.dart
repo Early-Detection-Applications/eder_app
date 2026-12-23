@@ -13,6 +13,9 @@
 // limitations under the License.
 
 export 'assessment_repository.dart';
+export 'detection_history_repository.dart';
 export 'news_repository.dart';
 export 'rss_news_repository.dart';
 export 'guestbook_repository.dart';
+export 'kepakaran_repository.dart';
+export 'top_core_skill_repository.dart';

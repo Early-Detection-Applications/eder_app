@@ -5,6 +5,7 @@
 // You may obtain a copy of the License at
 //
 //     https://www.apache.org/licenses/LICENSE-2.0
+import 'package:eder_app/core/error/error.dart';
 import 'package:eder_app/data/repository/panduan_aplikasi_repository.dart';
 import 'package:eder_app/models/models.dart';
 import 'package:eder_app/models/panduan_aplikasi/panduan_aplikasi_model.dart';
@@ -48,7 +49,10 @@ class PanduanAplikasiBloc
       emit(
         state.copyWith(
           listStatus: PanduanAplikasiStateStatus.error,
-          error: e.toString(),
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Panduan aplikasi gagal dimuat. Silakan coba lagi.',
+          ),
         ),
       );
     }
@@ -77,7 +81,10 @@ class PanduanAplikasiBloc
       emit(
         state.copyWith(
           detailStatus: PanduanAplikasiStateStatus.error,
-          error: e.toString(),
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Detail panduan gagal dimuat. Silakan coba lagi.',
+          ),
         ),
       );
     }

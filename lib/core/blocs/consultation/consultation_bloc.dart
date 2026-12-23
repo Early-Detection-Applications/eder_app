@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'package:eder_app/core/error/error.dart';
 import 'package:eder_app/data/repository/diagnosis_repository.dart';
 import 'package:eder_app/data/repository/indicator_repository.dart';
 import 'package:eder_app/models/diagnosis/diagnosis_response_model.dart';
@@ -51,7 +52,13 @@ class ConsultationBloc extends Bloc<ConsultationEvent, ConsultationState> {
       );
     } catch (e) {
       emit(
-        state.copyWith(status: ConsultationStatus.error, error: e.toString()),
+        state.copyWith(
+          status: ConsultationStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Data konsultasi gagal dimuat. Silakan coba lagi.',
+          ),
+        ),
       );
     }
   }
@@ -92,7 +99,13 @@ class ConsultationBloc extends Bloc<ConsultationEvent, ConsultationState> {
       );
     } catch (e) {
       emit(
-        state.copyWith(status: ConsultationStatus.error, error: e.toString()),
+        state.copyWith(
+          status: ConsultationStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Diagnosis gagal diproses. Silakan coba lagi.',
+          ),
+        ),
       );
     }
   }
@@ -121,7 +134,13 @@ class ConsultationBloc extends Bloc<ConsultationEvent, ConsultationState> {
       emit(state.copyWith(status: ConsultationStatus.pdfReady, pdfUrl: pdfUrl));
     } catch (e) {
       emit(
-        state.copyWith(status: ConsultationStatus.error, error: e.toString()),
+        state.copyWith(
+          status: ConsultationStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Laporan PDF gagal disiapkan. Silakan coba lagi.',
+          ),
+        ),
       );
     }
   }
@@ -148,7 +167,13 @@ class ConsultationBloc extends Bloc<ConsultationEvent, ConsultationState> {
       );
     } catch (e) {
       emit(
-        state.copyWith(status: ConsultationStatus.error, error: e.toString()),
+        state.copyWith(
+          status: ConsultationStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Laporan PDF gagal dibuka. Silakan coba lagi.',
+          ),
+        ),
       );
     }
   }

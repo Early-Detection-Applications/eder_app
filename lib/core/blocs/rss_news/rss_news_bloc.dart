@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'package:eder_app/core/error/error.dart';
 import 'package:eder_app/data/repository/repository.dart';
 import 'package:eder_app/models/news/news.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,7 +38,13 @@ class RssNewsBloc extends Bloc<RssNewsEvent, RssNewsState> {
       emit(state.copyWith(status: RssNewsStateStatus.loaded, data: response));
     } catch (e) {
       emit(
-        state.copyWith(status: RssNewsStateStatus.error, error: e.toString()),
+        state.copyWith(
+          status: RssNewsStateStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Berita terbaru gagal dimuat. Silakan coba lagi.',
+          ),
+        ),
       );
     }
   }

@@ -230,6 +230,14 @@ final appRouter = GoRouter(
     ),
 
     GoRoute(
+      path: AppRoutes.topCoreSkills,
+      name: AppRoutes.topCoreSkills,
+      pageBuilder: (context, state) {
+        return const NoTransitionPage(child: TopCoreSkillsScreen());
+      },
+    ),
+
+    GoRoute(
       path: AppRoutes.tokohDetail,
       name: AppRoutes.tokohDetail,
       pageBuilder: (context, state) {

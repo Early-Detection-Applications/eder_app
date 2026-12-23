@@ -15,6 +15,9 @@
 part of 'contact_bloc.dart';
 
 @freezed
-class ContactEvent with _$ContactEvent {
-  const factory ContactEvent.fetch() = _Fetch;
+abstract class ContactEvent with _$ContactEvent {
+  const factory ContactEvent.fetch({
+    @Default(1) int page,
+    @Default(9) int perPage,
+  }) = _Fetch;
 }

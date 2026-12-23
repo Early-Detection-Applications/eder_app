@@ -14,7 +14,8 @@
 
 import 'package:eder_app/app/app.dart';
 import 'package:eder_app/core/blocs/komentar/komentar_bloc.dart';
-import 'package:eder_app/core/config/session_manager.dart';
+import 'package:eder_app/core/config/config.dart';
+import 'package:eder_app/core/utils/date_time_formatter.dart';
 import 'package:eder_app/models/komentar/komentar_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -462,9 +463,11 @@ class _CommentCardState extends State<CommentCard> {
                       const SizedBox(height: 2),
 
                       Text(
-                        comment.tglKomentar!,
+                        DateTimeFormatter.formatDate(
+                          DateTime.tryParse(comment.tglKomentar!),
+                        ),
                         style: AppTextStyle.bodySm.copyWith(
-                          color: Colors.blueGrey,
+                          color: Colors.white,
                         ),
                       ),
                     ],

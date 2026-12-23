@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'package:eder_app/core/error/error.dart';
 import 'package:eder_app/data/data.dart';
 import 'package:eder_app/models/news/news.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,7 +37,15 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
 
       emit(state.copyWith(status: NewsStateStatus.loaded, data: response.data));
     } catch (e) {
-      emit(state.copyWith(status: NewsStateStatus.error, error: e.toString()));
+      emit(
+        state.copyWith(
+          status: NewsStateStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Berita gagal dimuat. Silakan coba lagi.',
+          ),
+        ),
+      );
     }
   }
 }

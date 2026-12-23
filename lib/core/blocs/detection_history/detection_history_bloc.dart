@@ -12,7 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'package:eder_app/data/repository/detection_history_repository.dart';
+import 'package:eder_app/core/error/error.dart';
+import 'package:eder_app/data/repository/repository.dart';
 import 'package:eder_app/models/detection_history/detection_history.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -51,7 +52,10 @@ class DetectionHistoryBloc
       emit(
         state.copyWith(
           status: DetectionHistoryStatus.error,
-          error: e.toString(),
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Riwayat deteksi gagal dimuat. Silakan coba lagi.',
+          ),
         ),
       );
     }

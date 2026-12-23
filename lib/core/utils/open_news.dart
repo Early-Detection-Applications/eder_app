@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'package:eder_app/core/error.dart';
+import 'package:eder_app/core/error/error.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -24,9 +26,8 @@ class OpenNews {
       return;
     }
 
-    final uri = Uri.parse(url);
-
     try {
+      final uri = Uri.parse(url);
       final success = await launchUrl(
         uri,
         mode: LaunchMode.externalApplication,
@@ -39,9 +40,16 @@ class OpenNews {
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Gagal membuka URL: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppErrorMessage.from(
+                e,
+                fallback: 'Tidak dapat membuka tautan. Silakan coba lagi.',
+              ),
+            ),
+          ),
+        );
       }
     }
   }

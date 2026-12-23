@@ -5,6 +5,7 @@
 // You may obtain a copy of the License at
 //
 //     https://www.apache.org/licenses/LICENSE-2.0
+import 'package:eder_app/core/error/error.dart';
 import 'package:eder_app/data/repository/modul_pelatihan_repository.dart';
 import 'package:eder_app/models/models.dart';
 import 'package:eder_app/models/modul_pelatihan/modul_pelatihan_model.dart';
@@ -45,7 +46,10 @@ class ModulPelatihanBloc
       emit(
         state.copyWith(
           listStatus: ModulPelatihanStateStatus.error,
-          error: e.toString(),
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Daftar modul gagal dimuat. Silakan coba lagi.',
+          ),
         ),
       );
     }
@@ -74,7 +78,10 @@ class ModulPelatihanBloc
       emit(
         state.copyWith(
           detailStatus: ModulPelatihanStateStatus.error,
-          error: e.toString(),
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Detail modul gagal dimuat. Silakan coba lagi.',
+          ),
         ),
       );
     }

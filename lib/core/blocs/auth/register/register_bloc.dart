@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'package:eder_app/core/error/error.dart';
 import 'package:eder_app/data/repository/user_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -43,7 +44,13 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
       );
     } catch (e) {
       emit(
-        state.copyWith(status: RegisterStateStatus.error, error: e.toString()),
+        state.copyWith(
+          status: RegisterStateStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Pendaftaran gagal. Periksa data yang Anda masukkan.',
+          ),
+        ),
       );
     }
   }

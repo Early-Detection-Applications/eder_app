@@ -12,10 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:convert';
-
-import 'package:eder_app/models/assessment/assessment_model.dart';
-import 'package:flutter/services.dart';
+import 'package:eder_app/core/error/error.dart';
+import 'package:eder_app/data/repository/kepakaran_repository.dart';
+import 'package:eder_app/models/kepakaran/kepakaran_model.dart';
+import 'package:eder_app/models/pagination/pagination_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -24,7 +24,9 @@ part 'contact_state.dart';
 part 'contact_bloc.freezed.dart';
 
 class ContactBloc extends Bloc<ContactEvent, ContactState> {
-  ContactBloc() : super(const ContactState()) {
+  final KepakaranRepository _repository;
+
+  ContactBloc(this._repository) : super(const ContactState()) {
     on<_Fetch>(_onFetch);
   }
 
@@ -32,17 +34,27 @@ class ContactBloc extends Bloc<ContactEvent, ContactState> {
     try {
       emit(state.copyWith(status: ContactStatus.loading));
 
-      final response = await rootBundle.loadString('assets/json/contacts.json');
-
-      final List<dynamic> jsonData = jsonDecode(response);
-
-      final contacts = jsonData
-          .map((e) => AssessmentModel.fromJson(e as Map<String, dynamic>))
-          .toList();
-
-      emit(state.copyWith(status: ContactStatus.loaded, data: contacts));
+      final response = await _repository.getList(
+        page: event.page,
+        perPage: event.perPage,
+      );
+      emit(
+        state.copyWith(
+          status: ContactStatus.loaded,
+          data: response.data,
+          pagination: response.pagination,
+        ),
+      );
     } catch (e) {
-      emit(state.copyWith(status: ContactStatus.error, error: e.toString()));
+      emit(
+        state.copyWith(
+          status: ContactStatus.error,
+          error: AppErrorMessage.from(
+            e,
+            fallback: 'Struktur kepakaran gagal dimuat. Silakan coba lagi.',
+          ),
+        ),
+      );
     }
   }
 }

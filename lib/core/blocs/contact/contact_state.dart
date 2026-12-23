@@ -30,7 +30,8 @@ enum ContactStatus {
 abstract class ContactState with _$ContactState {
   const factory ContactState({
     @Default(ContactStatus.initial) ContactStatus status,
-    @Default([]) List<AssessmentModel> data,
+    @Default([]) List<KepakaranModel> data,
     @Default('') String? error,
+    PaginationModel? pagination,
   }) = _ContactState;
 }

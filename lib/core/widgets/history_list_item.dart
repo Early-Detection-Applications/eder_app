@@ -16,6 +16,7 @@ import 'package:eder_app/app/app.dart';
 import 'package:eder_app/models/detection_history/detection_history_model.dart';
 import 'package:eder_app/models/diagnosis/diagnosis_model.dart';
 import 'package:eder_app/models/diagnosis/diagnosis_response_model.dart';
+import 'package:eder_app/models/models.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -77,7 +78,6 @@ class HistoryListItem extends StatelessWidget {
                   ),
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: AppColor.gray),
             ],
           ),
           const SizedBox(height: 8),
@@ -245,7 +245,7 @@ class HistoryListItem extends StatelessWidget {
     if (value == null || value.isEmpty) return '-';
 
     try {
-      final date = DateTime.parse(value);
+      final date = DateTime.parse(value).toLocal();
       return '${date.day.toString().padLeft(2, '0')}/'
           '${date.month.toString().padLeft(2, '0')}/'
           '${date.year} '

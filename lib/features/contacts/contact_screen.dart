@@ -15,6 +15,7 @@
 import 'package:eder_app/app/app.dart';
 import 'package:eder_app/core/blocs/contact/contact.dart';
 import 'package:eder_app/core/core.dart';
+import 'package:eder_app/data/repository/kepakaran_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -27,10 +28,14 @@ class ContactScreen extends StatefulWidget {
 }
 
 class _ContactScreenState extends State<ContactScreen> {
+  static const int _perPage = 9;
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ContactBloc()..add(const ContactEvent.fetch()),
+      create: (context) =>
+          ContactBloc(KepakaranRepository())
+            ..add(const ContactEvent.fetch(page: 1, perPage: _perPage)),
       child: Scaffold(
         backgroundColor: AppColor.primaryBold,
         floatingActionButton: FloatingActionButton(
@@ -103,11 +108,94 @@ class _ContactScreenState extends State<ContactScreen> {
                           if (state.status.isLoading) {
                             return const CircularProgressIndicator();
                           }
+
+                          if (state.status.isError) {
+                            return Column(
+                              children: [
+                                Text(
+                                  state.error ??
+                                      'Struktur kepakaran gagal dimuat.',
+                                  textAlign: TextAlign.center,
+                                  style: AppTextStyle.bodyMd.copyWith(
+                                    color: AppColor.white,
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                OutlinedButton(
+                                  onPressed: () {
+                                    context.read<ContactBloc>().add(
+                                      const ContactEvent.fetch(
+                                        page: 1,
+                                        perPage: _perPage,
+                                      ),
+                                    );
+                                  },
+                                  child: const Text('Coba Lagi'),
+                                ),
+                              ],
+                            );
+                          }
+
+                          if (state.data.isEmpty) {
+                            return Text(
+                              'Belum ada data kepakaran.',
+                              style: AppTextStyle.bodyMd.copyWith(
+                                color: AppColor.gray,
+                              ),
+                            );
+                          }
+
+                          final currentPage =
+                              state.pagination?.currentPage ?? 1;
+                          final lastPage = state.pagination?.lastPage ?? 1;
+
                           return Column(
-                            spacing: 16,
-                            children: state.data.map((item) {
-                              return ContactCard(data: item);
-                            }).toList(),
+                            children: [
+                              ...state.data.map(
+                                (item) => Padding(
+                                  padding: const EdgeInsets.only(bottom: 16),
+                                  child: ContactCard(data: item),
+                                ),
+                              ),
+                              if (lastPage > 1)
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    OutlinedButton(
+                                      onPressed: currentPage > 1
+                                          ? () =>
+                                                context.read<ContactBloc>().add(
+                                                  ContactEvent.fetch(
+                                                    page: currentPage - 1,
+                                                    perPage: _perPage,
+                                                  ),
+                                                )
+                                          : null,
+                                      child: const Text('Sebelumnya'),
+                                    ),
+                                    const SizedBox(width: 16),
+                                    Text(
+                                      '$currentPage / $lastPage',
+                                      style: AppTextStyle.labelLg.copyWith(
+                                        color: AppColor.white,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 16),
+                                    OutlinedButton(
+                                      onPressed: currentPage < lastPage
+                                          ? () =>
+                                                context.read<ContactBloc>().add(
+                                                  ContactEvent.fetch(
+                                                    page: currentPage + 1,
+                                                    perPage: _perPage,
+                                                  ),
+                                                )
+                                          : null,
+                                      child: const Text('Berikutnya'),
+                                    ),
+                                  ],
+                                ),
+                            ],
                           );
                         },
                       ),

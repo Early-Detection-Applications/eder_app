@@ -28,6 +28,7 @@ abstract final class AppRoutes {
   static const bookReference = '/book-reference';
   static const referensiBukuDetail = '/referensi-buku-detail';
   static const tokoh = '/tokoh';
+  static const topCoreSkills = '/top-core-skills';
   static const tokohDetail = '/tokoh-detail';
   static const panduanAplikasi = '/panduan-aplikasi';
   static const editProfile = '/edit-profile';

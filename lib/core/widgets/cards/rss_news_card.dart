@@ -78,7 +78,7 @@ class RssNewsCard extends StatelessWidget {
               child: Container(
                 width: double.infinity,
                 color: AppColor.primary400,
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

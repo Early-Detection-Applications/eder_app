@@ -17,3 +17,5 @@ export 'user/user.dart';
 export 'pagination/pagination.dart';
 export 'guestbook/guestbook.dart';
 export 'data/data.dart';
+export 'kepakaran/kepakaran.dart';
+export 'top_core_skill/top_core_skill.dart';
