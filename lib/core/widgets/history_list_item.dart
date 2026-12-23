@@ -151,14 +151,7 @@ class HistoryListItem extends StatelessWidget {
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color:
-                              highest.percentage != null &&
-                                  highest.category != null
-                              ? _getScoreColor(
-                                  highest.percentage!,
-                                  highest.category,
-                                )
-                              : AppColor.primary,
+                          color: AppColor.primary,
                           borderRadius: BorderRadius.circular(7),
                         ),
                         child: Text(
@@ -173,14 +166,31 @@ class HistoryListItem extends StatelessWidget {
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text(
-                          highest.category ?? '-',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyle.bodyMd.copyWith(
-                            color: AppColor.gray,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: highest.category != null
+                                  ? _getScoreColor(highest.category)
+                                  : AppColor.primary,
+                              borderRadius: BorderRadius.circular(7),
+                            ),
+                            child: Text(
+                              highest.category ?? '-',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyle.bodyMd.copyWith(
+                                color: highest.category != null
+                                    ? _getScoreTextColor(highest.category)
+                                    : AppColor.gray,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -256,17 +266,29 @@ class HistoryListItem extends StatelessWidget {
     }
   }
 
-  Color _getScoreColor(double percentage, String? category) {
-    final normalizedCategory = category?.toLowerCase() ?? '';
-
-    if (normalizedCategory.contains('kurang') || percentage < 50) {
-      return const Color(0xFFE53935);
+  Color _getScoreColor(String? category) {
+    switch (category) {
+      case 'Tinggi':
+      case 'Baik':
+        return const Color(0x3322C55E);
+      case 'Sedang':
+      case 'Cukup':
+        return const Color(0x33EAB308);
+      default:
+        return const Color(0x33EF4444);
     }
+  }
 
-    if (normalizedCategory.contains('cukup') || percentage < 70) {
-      return const Color.fromARGB(255, 240, 195, 14);
+  Color _getScoreTextColor(String? category) {
+    switch (category) {
+      case 'Tinggi':
+      case 'Baik':
+        return const Color(0xFF4ADE80);
+      case 'Sedang':
+      case 'Cukup':
+        return const Color(0xFFFACC15);
+      default:
+        return const Color(0xFFF87171);
     }
-
-    return const Color(0xFF00A86B);
   }
 }
